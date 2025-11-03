@@ -1,0 +1,19 @@
+﻿@model RestaurantSite.Models.Classes.Home
+@{
+    ViewBag.Title = "AddIndex";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<br />
+<br />
+<h2>Yeni Slider Ekle</h2>
+<br />
+
+<form class="form-group" method="post">
+
+    @Html.LabelFor(x => x.SliderImage)
+    @Html.TextBoxFor(x => x.SliderImage, new { @class = "form-control" })
+
+    <br />
+    <button class="btn btn-primary">Slider Görsel Ekle</button>
+</form>
+

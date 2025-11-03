@@ -1,0 +1,132 @@
+﻿@model RestaurantSite.Models.Classes.DataReception
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Ana Sayfa</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="stylesheet" href="~/web/css/style.css" type="text/css" media="all" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link href="~/web/css/slider.css" rel="stylesheet" type="text/css" media="all" />
+    <script src="~/web/js/jquery.min.js"></script>
+    <script src="~/web/js/responsiveslides.min.js"></script>
+
+    <script>
+        $(function () {
+            // Slideshow 1
+            $("#slider1").responsiveSlides({
+                auto: true,
+                nav: true,
+                speed: 500,
+                namespace: "callbacks",
+            });
+        });</script>
+</head>
+<body>
+
+
+    <div class="header-banner">
+        <div class="wrap">
+            <div class="banner">
+                <div class="indent">
+                    <h2 class="indent-left margin-bot">Restoranımıza Hoşgeldiniz!</h2>
+                    <div class="banner-left">
+                        <div class="con-text">
+                            <div class="grid1-img">
+                                <img src="~/web/images/food.png" alt="">
+                            </div>
+                            <div class="grid1-desc">
+                                <p>Yiyecekler</p>
+                            </div>
+                            <div class="clear"></div>
+                        </div>
+                        <div class="con-text">
+                            <div class="grid1-img">
+                                <img src="~/web/images/drink.png" alt="">
+                            </div>
+                            <div class="grid1-desc">
+                                <p>İçecekler</p>
+                            </div>
+                            <div class="clear"></div>
+                        </div>
+                        <div class="con-text">
+                            <div class="grid1-img">
+                                <img src="~/web/images/dessert.png" alt="">
+                            </div>
+                            <div class="grid1-desc">
+                                <p>Tatlılar</p>
+                            </div>
+                            <div class="clear"></div>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                    
+                        <div class="header_bottom_right_images">
+
+                            <div class="slider">
+
+                                <ul class="rslides" id="slider1">
+                                    @foreach (var x in Model.HomeSliderValue)
+                                    {
+                                        <li><img src="@x.SliderImage" alt=""></li>
+                                    }
+                                    </ul>
+
+                            </div>
+                            
+                        </div>
+                    
+                    </div>
+                <div class="clear"></div>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+    <div class"content">
+        <div class="wrap">
+            <div class="wrapper">
+                <br />
+                <br />
+                <div class="grids">
+                    <div class="box1">
+                        <div class="padding">
+                            <h4><a href="/Announcement/Index">Duyurular</a></h4>
+                            
+                            <ul class="list list-pad">
+                                @foreach (var x in Model.AnnouncementValue)
+                                {
+                                    <li class="list-bg"><span>@x.ID</span>@(x.Description.Substring(0, Math.Min(35, x.Description.Length)) + (x.Description.Length > 35 ? "..." : ""))</li>
+                                }
+                            </ul>
+                        </div>
+                        <div class="padding1">
+
+                            <h4><a href="/News/Index">Haberler</a></h4>
+                            @foreach (var x in Model.NewsValue)
+                            {
+                                <div class="box-left">
+
+                                    <div class="bot-img">
+                                        <img src="@x.NewsImage" alt="" />
+                                    </div>
+                                    <div class="bot-desc">
+                                        <p>@x.Title</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+

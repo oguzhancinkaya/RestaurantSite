@@ -1,0 +1,61 @@
+﻿@using RestaurantSite.Models.Classes
+@model List<Employee>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="keywords" content="" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+
+    <title> Feane </title>
+
+    <link rel="stylesheet" type="text/css" href="~/web/web3/css/bootstrap.css" />
+    <link href="~/web/web3/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/web/web3/css/style.css" rel="stylesheet" />
+    <link href="~/web/web3/css/responsive.css" rel="stylesheet" />
+
+</head>
+
+<body>
+    <br />
+    <h3 style="color: black; text-align: center; font-size: 2.5em;">PERSONELLERİMİZ</h3>
+    <section class="offer_section layout_padding-bottom">
+        <div class="offer_container">
+            @foreach (var x in Model)
+            {
+                <div class="container ">
+                    <div class="row">
+                        <div class="col-md-6  ">
+                            <div class="box ">
+                                <div class="img-box">
+                                    <img src="@x.AboutImage" alt="">
+                                </div>
+                                <div class="detail-box">
+                                    <h6>
+                                        <span>@x.Description</span>
+                                    </h6>
+                                    <h5>
+                                        <span>
+                                            Baş Şef
+                                        </span>
+
+                                    </h5>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+</body>
+</html>

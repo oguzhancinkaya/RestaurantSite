@@ -1,0 +1,27 @@
+﻿@model RestaurantSite.Models.Classes.About
+@{
+    ViewBag.Title = "GetAbout";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<br />
+<br />
+<h2>Hakkımızda Güncelle</h2>
+<br />
+
+@using (Html.BeginForm("UpdateAbout", "Admin", FormMethod.Post))
+{
+    @Html.LabelFor(x => x.ID)
+    @Html.TextBoxFor(x => x.ID, new { @class = "form-control", @readonly = "readonly" })
+
+    @Html.LabelFor(x => x.AboutImage)
+    @Html.TextBoxFor(x => x.AboutImage, new { @class = "form-control" })
+
+    @Html.LabelFor(x => x.Description)
+    @Html.TextAreaFor(x => x.Description, 10, 1, new { @class = "form-control" })
+
+    <br />
+    <button class="btn btn-primary">Hakkımızda Güncelle</button>
+}
+
+
+

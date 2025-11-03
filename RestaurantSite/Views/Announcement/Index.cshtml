@@ -1,0 +1,53 @@
+﻿@using RestaurantSite.Models.Classes
+@model List<Announcement>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>ProMan - Personal Portfolio HTML Template</title>
+
+    <link href="~/web/web4/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/web/web4/css/style.css" rel="stylesheet">
+</head>
+<body
+    <div class="bg-light">
+        <div class="container">
+            <br />
+            <br />
+            <div class="row g-5 mb-5 wow fadeInUp">
+                <div class="col-lg-6">
+                    <h1 class="display-5 mb-0">Duyurular</h1>
+                </div>
+            </div>
+            <div class="row g-4">
+                @foreach (var x in Model)
+                {
+                    <div class="col-lg-6 wow fadeInUp">
+                        <div class="service-item d-flex flex-column flex-sm-row bg-white rounded h-100 p-4 p-lg-5">
+                            <div class="bg-icon flex-shrink-0 mb-3">
+                                <i class="fa fa-crop-alt fa-2x text-dark"></i>
+                            </div>
+                            <div class="ms-sm-4">
+                                <h4 class="mb-3">@x.Title</h4>
+                                <span>@x.Description</span>
+                            </div>
+                        </div> 
+                    </div>
+                }
+                </div>
+        </div>
+    </div>
+    <br />
+    <br />
+<br />
+    <br />
+    <br />
+</body>
+</html>
+

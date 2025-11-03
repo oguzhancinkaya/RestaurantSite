@@ -1,0 +1,22 @@
+﻿@model RestaurantSite.Models.Classes.Home
+@{
+    ViewBag.Title = "GetIndex";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<br />
+<br />
+<h2>Slider Görsel Güncelle</h2>
+<br />
+@using (Html.BeginForm("UpdateIndex", "Admin", FormMethod.Post))
+{
+    @Html.LabelFor(x => x.ID)
+    @Html.TextBoxFor(x => x.ID, new { @class = "form-control", @readonly = "readonly" })
+
+    @Html.LabelFor(x => x.SliderImage)
+    @Html.TextBoxFor(x => x.SliderImage, new { @class = "form-control" })
+
+    <br />
+    <button class="btn btn-primary">Slider Görsel Güncelle</button>
+}
+

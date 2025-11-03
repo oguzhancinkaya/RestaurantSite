@@ -1,0 +1,34 @@
+﻿@using RestaurantSite.Models.Classes
+@model List<Comment>
+@{
+    ViewBag.Title = "Comment";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<br />
+<br />
+<h2>Yorumlar</h2>
+<br />
+<table class="table table-bordered">
+
+    <tr>
+        <th>ID</th>
+        <th>Kullanıcı Adı</th>
+        <th>Mail Adresi</th>
+        <th>Puanı</th>
+        <th>Yorumu</th>
+        <th>Sil</th>
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+            <td>@x.ID</td>
+            <td>@x.Username</td>
+            <td>@x.Email</td>
+            <td>@x.Star</td>
+            <td>@x.CommentDetail</td>
+            <td><a href="/Admin/DeleteComment/@x.ID" class="btn btn-danger">Sil</a></td>
+        </tr>
+    }
+</table>
+
+

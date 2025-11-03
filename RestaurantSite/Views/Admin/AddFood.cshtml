@@ -1,0 +1,23 @@
+﻿@model RestaurantSite.Models.Classes.Food
+@{
+    ViewBag.Title = "AddFood";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<br />
+<br />
+<h2>Yeni Yiyecek Ekle</h2>
+<br />
+
+<form class="form-group" method="post">
+
+    @Html.LabelFor(x => x.Title)
+    @Html.TextBoxFor(x => x.Title, new { @class = "form-control" })
+
+    @Html.LabelFor(x => x.FoodImage)
+    @Html.TextBoxFor(x => x.FoodImage, new { @class = "form-control" })
+
+    <br />
+    <button class="btn btn-primary">Yiyecek Ekle</button>
+</form>
+
+

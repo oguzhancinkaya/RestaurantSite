@@ -1,0 +1,30 @@
+﻿@using RestaurantSite.Models.Classes
+@model List<Home>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<br />
+<br />
+<h2>Ana Sayfa</h2>
+<br />
+<table class="table table-bordered">
+
+    <tr>
+        <th>ID</th>
+        <th>SliderGörsel</th>
+        <th>Güncelle</th>
+        <th>Sil</th>
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+            <td>@x.ID</td>
+            <td>@x.SliderImage</td>
+            <td><a href="/Admin/GetIndex/@x.ID" class="btn btn-warning">Güncelle</a></td>
+            <td><a href="/Admin/DeleteIndex/@x.ID" class="btn btn-danger">Sil</a></td>
+        </tr>
+    }
+</table>
+<a href="/Admin/AddIndex/" class="btn btn-primary">Slider Görsel Ekle</a>
+

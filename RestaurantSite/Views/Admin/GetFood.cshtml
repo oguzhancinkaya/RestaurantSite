@@ -1,0 +1,27 @@
+﻿@model RestaurantSite.Models.Classes.Food
+@{
+    ViewBag.Title = "GetFood";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<br />
+<br />
+<h2>Yiyecek Güncelle</h2>
+<br />
+@using (Html.BeginForm("UpdateFood", "Admin", FormMethod.Post))
+{
+    @Html.LabelFor(x => x.ID)
+    @Html.TextBoxFor(x => x.ID, new { @class = "form-control", @readonly = "readonly" })
+
+    @Html.LabelFor(x => x.Title)
+    @Html.TextBoxFor(x => x.Title, new { @class = "form-control" })
+
+    @Html.LabelFor(x => x.FoodImage)
+    @Html.TextBoxFor(x => x.FoodImage, new { @class = "form-control" })
+
+
+    <br />
+    <button class="btn btn-primary">Yiyecek Güncelle</button>
+}
+
+
+

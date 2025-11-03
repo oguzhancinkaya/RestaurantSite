@@ -1,0 +1,33 @@
+﻿@using RestaurantSite.Models.Classes
+@model List<Drink>
+@{
+    ViewBag.Title = "Drink";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<br />
+<br />
+<h2>İçecekler</h2>
+<br />
+<table class="table table-bordered">
+
+    <tr>
+        <th>ID</th>
+        <th>Görsel</th>
+        <th>Adı</th>
+        <th>Güncelle</th>
+        <th>Sil</th>
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+            <td>@x.ID</td>
+            <td>@x.DrinkImage</td>
+            <td>@x.Title</td>
+            <td><a href="/Admin/GetDrink/@x.ID" class="btn btn-warning">Güncelle</a></td>
+            <td><a href="/Admin/DeleteDrink/@x.ID" class="btn btn-danger">Sil</a></td>
+        </tr>
+    }
+</table>
+<a href="/Admin/AddDrink/" class="btn btn-primary">İçecek Ekle</a>
+

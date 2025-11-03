@@ -1,0 +1,62 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<title>W3.CSS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="w3-sidebar w3-light-grey w3-bar-block" style="width:15%">
+
+        <br />
+        <br />
+        <a href="/Admin/Index/" class="w3-bar-item w3-button"> <i class="fas fa-home"></i> Ana Sayfa</a>
+        <a href="/Admin/About/" class="w3-bar-item w3-button"><i class="fas fa-info-circle"></i> Hakkımızda</a>
+        <a href="/Admin/Announcement/" class="w3-bar-item w3-button"><i class="fas fa-bullhorn"></i> Duyurular</a>
+        <a href="/Admin/Comment/" class="w3-bar-item w3-button"><i class="fas fa-comment"></i> Yorumlar</a>
+        <a href="/Admin/Employee/" class="w3-bar-item w3-button"><i class="fas fa-users"></i> Personeller</a>
+        <a href="/Admin/News/" class="w3-bar-item w3-button"><i class="far fa-newspaper"></i> Haberler</a>
+        <a href="/Admin/Food/" class="w3-bar-item w3-button"><i class="fas fa-utensils"></i> Yiyecekler</a>
+        <a href="/Admin/Drink/" class="w3-bar-item w3-button"><i class="fas fa-coffee"></i> İçecekler</a>
+        <a href="/Admin/Dessert/" class="w3-bar-item w3-button"><i class="fas fa-birthday-cake"></i> Tatlılar</a>
+        <a href="/Default/Index/" class="w3-bar-item w3-button"><i class="fas fa-chevron-left"></i> Siteye Dön</a>
+    </div>
+
+    <!-- Page Content -->
+    <div style="margin-left:15%">
+
+        <div class="w3-container w3-teal">
+            <h1>Admin Paneli</h1>
+        </div>
+        <div class="w3-container">
+            @RenderBody()
+        </div>
+
+    </div>
+
+
+
+</body>
+</html>
+
+<style>
+    .w3-bar-item {
+        font-size: 20px;
+    }
+        .w3-bar-item i {
+            font-size: 20px;
+        }
+    h3 {
+        font-size: 30px; /* İstediğiniz boyutu buradan ayarlayabilirsiniz */
+    }
+        
+</style>
+

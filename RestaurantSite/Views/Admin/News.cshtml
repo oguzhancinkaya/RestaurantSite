@@ -1,0 +1,35 @@
+﻿@using RestaurantSite.Models.Classes
+@model List<News>
+@{
+    ViewBag.Title = "News";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<br />
+<br />
+<h2>Haberler</h2>
+<br />
+<table class="table table-bordered">
+
+    <tr>
+        <th>ID</th>
+        <th>Başlık</th>
+        <th>Açıklama</th>
+        <th>Görsel</th>
+        <th>Güncelle</th>
+        <th>Sil</th>
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+            <td>@x.ID</td>
+            <td>@x.Title</td>
+            <td>@x.Description</td>
+            <td>@x.NewsImage</td>
+            <td><a href="/Admin/GetNews/@x.ID" class="btn btn-warning">Güncelle</a></td>
+            <td><a href="/Admin/DeleteNews/@x.ID" class="btn btn-danger">Sil</a></td>
+        </tr>
+    }
+</table>
+<a href="/Admin/AddNews/" class="btn btn-primary">Haber Ekle</a>
+
+

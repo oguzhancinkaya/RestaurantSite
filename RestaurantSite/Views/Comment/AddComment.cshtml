@@ -1,0 +1,167 @@
+﻿@model RestaurantSite.Models.Classes.Comment
+@{
+    ViewBag.Title = "AddComment";
+    Layout = "~/Views/Shared/_TestLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comment Form</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200&display=swap" rel="stylesheet">
+
+    <style>
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+   
+            font-family: 'Manrope', sans-serif;
+            background: #FF7F00;
+        }
+
+        .card {
+            width: 70%; /* İsteğinize göre genişliği ayarlayabilirsiniz */
+            margin: 0 auto; /* Bu kod ile yatay olarak ortalanır */
+        }
+
+
+
+        .card {
+
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 20px;
+            width: 450px;
+            word-wrap: break-word;
+            background-color: #fff;
+            background-clip: border-box;
+            border-radius: 6px;
+            -moz-box-shadow: 0px 0px 5px 0px rgba(212, 182, 212, 1)
+        }
+
+        .comment-box {
+            padding: 5px;
+        }
+
+        .comment-area textarea {
+            resize: none;
+            border: 1px solid #ad9f9f;
+        }
+
+        .form-control:focus {
+            color: #495057;
+            background-color: #fff;
+            border-color: #ffffff;
+            outline: 0;
+            box-shadow: 0 0 0 1px rgb(255, 0, 0) !important;
+        }
+
+        .send {
+            color: #fff;
+            background-color: #ff0000;
+            border-color: #ff0000;
+        }
+
+            .send:hover {
+                color: #fff;
+                background-color: #f50202;
+                border-color: #f50202;
+            }
+
+        .rating {
+            display: flex;
+            margin-top: -10px;
+            flex-direction: row-reverse;
+            margin-left: -4px;
+            float: left;
+        }
+
+            .rating > input {
+                display: none
+            }
+
+            .rating > label {
+                position: relative;
+                width: 19px;
+                font-size: 25px;
+                color: #ff0000;
+                cursor: pointer;
+            }
+
+                .rating > label::before {
+                    content: "\2605";
+                    position: absolute;
+                    opacity: 0
+                }
+
+                .rating > label:hover:before,
+                .rating > label:hover ~ label:before {
+                    opacity: 1 !important
+                }
+
+            .rating > input:checked ~ label:before {
+                opacity: 1
+            }
+
+            .rating:hover > input:checked ~ label:before {
+                opacity: 0.4
+            }
+    </style>
+</head>
+<body>
+    <br />
+    <div class="card">
+        <div class="row">
+            <div class="col-2">
+                <img src="https://i.hizliresim.com/nmieuf3.jpg" width="70" class="rounded-circle mt-2">
+            </div>
+            <div class="col-10">
+                <div class="comment-box ml-2">
+                    <form method="post">
+                        <h4>Yorum Yap</h4>
+                        <div class="rating">
+                            <input type="radio" name="Star" value="5" id="5"><label for="5">☆</label>
+                            <input type="radio" name="Star" value="4" id="4"><label for="4">☆</label>
+                            <input type="radio" name="Star" value="3" id="3"><label for="3">☆</label>
+                            <input type="radio" name="Star" value="2" id="2"><label for="2">☆</label>
+                            <input type="radio" name="Star" value="1" id="1"><label for="1">☆</label>
+                        </div>
+                        <div class="comment-area">
+                            <textarea type="text" name="Username" class="form-control" placeholder="İsim" rows="1"></textarea>
+                            <br />
+                            <textarea type="text" name="Email" class="form-control" placeholder="Mail Adresi" rows="1"></textarea>
+                            <br />
+                            <textarea type="text" name="CommentDetail" class="form-control" placeholder="Yorumunuz" rows="4"></textarea>
+                        </div>
+                        <br />
+                        <div class="comment-btns mt-2">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="pull-right">
+                                        <input type="submit" class="btn btn-success send btn-sm" value="Gönder" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br />
+</body>
+</html>
+
+

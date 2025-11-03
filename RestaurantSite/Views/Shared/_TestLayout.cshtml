@@ -1,0 +1,111 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Ana Sayfa</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="stylesheet" href="~/web/css/style.css" type="text/css" media="all" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link href="~/web/css/slider.css" rel="stylesheet" type="text/css" media="all" />
+    <script src="~/web/js/jquery.min.js"></script>
+    <script src="~/web/js/responsiveslides.min.js"></script>
+
+    <script>// You can also use "$(window).load(function() {"
+    $(function () {
+      // Slideshow 1
+      $("#slider1").responsiveSlides({
+         auto: true,
+		 nav: true,
+		 speed: 500,
+		 namespace: "callbacks",
+      });
+    });</script>
+</head>
+<body>
+    <div class="header">
+        <div class="wrap">
+            <div class="logo"><a href="/Default"><img src="~/web/images/logo.png" alt="" /></a></div>
+            <div class="con-right">
+                <div class="grid1-l-img">
+                    <img src="~/web/images/contact.png" alt="">
+                </div>
+                <div class="grid1-l-desc">
+                    <p style="color: black;">İletişim : +90 0212 212 12 12</p>
+                </div>
+                <div class="clear"></div>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+    <div class="header-bottom">
+        <div class="">
+            <ul id="nav">
+                <li><a href="/Default/Index">AnaSayfa</a></li>
+
+                <li>
+                    <a class="hsubs">Menü</a>
+                    <ul class="subs">
+                        <li><a href="/Menu/Index">Yiyecekler</a></li>
+                        <li><a href="/Menu/Drink">İçecekler</a></li>
+                        <li><a href="/Menu/Dessert">Tatlılar</a></li>
+                    </ul>
+                </li>
+                <li><a class="hsubs" href="/Employee/Index">Personeller</a></li>
+                <li><a class="hsubs" href="/News/Index">Haber</a></li>
+                <li><a class="hsubs" href="/Announcement/Index">Duyurular</a></li>
+                <li><a class="hsubs" href="/Comment/Index">MüşteriYorumları</a></li>
+                <li><a class="hsubs" href="/About/Index">Hakkımızda</a></li>
+                <li><a class="hsubs" href="/Contact/Index">İletişim</a></li>
+            </ul>
+        </div>
+    </div>
+  <div>
+      @RenderBody()
+  </div>
+  
+    <div class="footer-bottom">
+        <div class="wrap">
+            <div class="copy">
+                <p><a href="/Admin">&copy;</a>  Restorant Web Sitesi| Tüm haklar saklıdır</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+<style>
+
+    #nav {
+        display: flex;
+        justify-content: center;
+        padding: 3;
+        list-style-type: none;
+    }
+
+        #nav li {
+            margin-right: 20px; /* İsteğe bağlı olarak aralığı ayarlayabilirsin */
+        }
+
+        #nav a {
+            text-decoration: none;
+            color: #000; /* Link rengini istediğiniz renkle değiştirebilirsiniz */
+        }
+
+        #nav .subs {
+            display: none;
+            position: absolute;
+            background-color: #fff; /* Alt menü arka plan rengini istediğiniz renkle değiştirebilirsiniz */
+            padding: 8px;
+            border-radius: 3px;
+            box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        #nav li:hover .subs {
+            display: block;
+        }
+
+</style>
